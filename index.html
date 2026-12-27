@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title data-i18n="game_title">Лавка Гильдии</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/hud.css">
+    <link rel="stylesheet" href="css/chest.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <script src="/sdk.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- ОБЩАЯ ВЕРХНЯЯ ПАНЕЛЬ (только для Лавки и Сундука) -->
+        <header id="top-hud" class="hidden">
+            <div class="hud-balance-row">
+                <span data-i18n="hud_balance">Баланс</span>:
+                <span class="hud-coin-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="10" fill="#ffcc00"/>
+                        <circle cx="12" cy="12" r="7.5" fill="none" stroke="#b38600" stroke-width="1.5"/>
+                        <path d="M12 7.5v9M9.5 10h5M9.5 14h5" stroke="#805d00" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <strong id="hud-coins-val">1000</strong>
+                <button id="btn-shop-rank" class="rank-btn">Ученик лавочника</button>
+            </div>
+            <nav class="hud-nav-row">
+                <button class="hud-nav-btn" data-target="shop">
+                    <span class="hud-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l2-5h14l2 5"/>
+                            <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
+                            <path d="M5 12v8h14v-8"/>
+                        </svg>
+                    </span>
+                    <span data-i18n="nav_shop">Прилавок</span>
+                </button>
+                <button class="hud-nav-btn" data-target="chest">
+                    <span class="hud-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="6" width="18" height="14" rx="2"/>
+                            <path d="M3 11h18"/>
+                            <path d="M10 11v3h4v-3"/>
+                        </svg>
+                    </span>
+                    <span data-i18n="nav_chest">Сундук</span>
+                </button>
+                <button class="hud-nav-btn" data-target="menu">
+                    <span class="hud-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <line x1="4" y1="6" x2="20" y2="6"/>
+                            <line x1="4" y1="12" x2="20" y2="12"/>
+                            <line x1="4" y1="18" x2="20" y2="18"/>
+                        </svg>
+                    </span>
+                    <span data-i18n="nav_menu">Меню</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- ЭКРАН 1: СТАРТОВОЕ МЕНЮ -->
+        <section id="screen-menu" class="screen active">
+            <div class="menu-box">
+                <div class="menu-crest" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                        <circle cx="12" cy="11" r="3"/>
+                    </svg>
+                </div>
+
+                <h1 class="menu-title" data-i18n="game_title">Лавка Гильдии</h1>
+
+                <button id="btn-yandex-auth" class="menu-btn yandex-id-btn">
+                    <span class="yandex-id-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#FC3F1D"/>
+                            <path d="M13.32 7.666h-.924c-1.694 0-2.585.858-2.585 2.123 0 1.43.616 2.1 1.881 2.959l1.045.704-3.003 4.487H7.49l2.695-4.014c-1.55-1.111-2.42-2.19-2.42-4.015 0-2.288 1.595-3.85 4.62-3.85h3.003v11.868H13.32V7.666z" fill="#FFFFFF"/>
+                        </svg>
+                    </span>
+                    <span class="yandex-id-text" data-i18n="btn_auth">Войти с Яндекс ID</span>
+                </button>
+
+
+                <button id="btn-continue" class="menu-btn primary" data-i18n="btn_continue"></button>
+                <button id="btn-new-game" class="menu-btn" data-i18n="btn_new_game"></button>
+                <button id="btn-how-to-play" class="menu-btn" data-i18n="btn_how_to_play">Как играть</button>
+                <button id="btn-leaderboard" class="menu-btn" data-i18n="btn_leaderboard">Таблица лидеров</button>
+                
+                <div class="audio-buttons-row">
+                    <button id="btn-toggle-music" class="menu-btn" data-i18n="music_on">Музыка: Вкл</button>
+                    <button id="btn-toggle-sfx" class="menu-btn" data-i18n="sfx_on">Звуки: Вкл</button>
+                </div>
+                
+
+                <div class="lang-switcher">
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="tr">TR</button>
+                </div>
+            </div>
+
+            <!-- Попап подтверждения новой игры -->
+            <div id="new-game-modal" class="modal-overlay hidden">
+                <div class="modal-box">
+                    <h3 data-i18n="modal_new_game_title"></h3>
+                    <p data-i18n="modal_new_game_text"></p>
+                    <div class="modal-actions">
+                        <button id="btn-confirm-new-game" class="menu-btn primary" data-i18n="btn_yes"></button>
+                        <button id="btn-cancel-new-game" class="menu-btn" data-i18n="btn_no"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Попап правил игры -->
+            <div id="how-to-play-modal" class="modal-overlay hidden">
+                <div class="modal-box howto-modal-box">
+                    <h3 data-i18n="modal_howto_title">Как играть</h3>
+                    <div class="howto-list">
+                        <p data-i18n="howto_step_1"></p>
+                        <p data-i18n="howto_step_2"></p>
+                        <p data-i18n="howto_step_3"></p>
+                        <p data-i18n="howto_step_4"></p>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="btn-close-howto" class="menu-btn primary" data-i18n="btn_ok">Понятно</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="leaderboard-modal" class="modal-overlay hidden">
+                <div class="modal-box howto-modal-box">
+                    <h3 data-i18n="modal_lb_title">Таблица лидеров</h3>
+                    <div id="leaderboard-list" class="lb-list"></div>
+                    <p id="leaderboard-auth-hint" class="lb-auth-hint hidden" data-i18n="lb_auth_hint">
+                        Войдите в Яндекс, чтобы попасть в таблицу лидеров
+                    </p>
+                    <div class="modal-actions">
+                        <button id="btn-close-leaderboard" class="menu-btn primary" data-i18n="btn_close">Закрыть</button>
+                    </div>
+                </div>
+            </div>            
+
+            
+        </section>
+
+        <!-- ЭКРАН 2: ЛАВКА -->
+        <section id="screen-shop" class="screen">
+            <div class="shop-top-area">
+
+                <div id="shop-buffs-list" class="shop-buffs-list"></div>
+            </div>
+
+            <div class="shop-carousel">
+                <button id="btn-shop-prev" class="shop-arrow-btn" aria-label="Prev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+
+                <div class="shop-card-stage">
+                    <div id="shop-card" class="shop-card"></div>
+                    <button id="btn-shop-ad-free" class="shop-ad-btn hidden" data-i18n="btn_ad_free">Взять бесплатно (Реклама)</button>
+                </div>
+
+                <button id="btn-shop-next" class="shop-arrow-btn" aria-label="Next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Прилавок с декоративными деталями на CSS -->
+            <div class="shop-counter-stand">
+                <div class="counter-candle" aria-hidden="true"></div>
+                <div id="counter-drop-hint" class="counter-drop-hint" aria-hidden="true">⌄</div>
+                <div class="counter-coins" aria-hidden="true"></div>
+            </div>
+
+
+
+            <!-- Попап причины отказа в покупке на 3-й попытке -->
+            <div id="shop-error-modal" class="modal-overlay hidden">
+                <div class="modal-box">
+                    <p id="shop-error-text"></p>
+                    <div class="modal-actions">
+                        <button id="btn-close-shop-error" class="menu-btn primary" data-i18n="btn_ok">Понятно</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Попап ежедневного офлайн-дохода при возвращении на следующий день -->
+            <div id="daily-reward-modal" class="modal-overlay hidden">
+                <div class="modal-box">
+                    <h3 data-i18n="modal_daily_title">Доход от лавки</h3>
+                    <p id="daily-reward-text"></p>
+                    <div class="modal-actions">
+                        <button id="btn-claim-daily" class="menu-btn primary" data-i18n="btn_claim">Забрать</button>
+                        <button id="btn-claim-daily-ad" class="menu-btn auth" data-i18n="btn_claim_ad">Забрать ×2 за рекламу</button>
+                    </div>
+                </div>
+            </div>
+           
+
+        </section>
+
+        <!-- ЭКРАН 3: СУНДУК -->
+        <section id="screen-chest" class="screen">
+            <div class="chest-header">
+                <span><span data-i18n="chest_level">Уровень</span>: <strong id="chest-level-val">1</strong></span>
+                <button id="btn-chest-sort" class="chest-sort-btn" data-i18n="btn_sort">Сортировка</button>
+                <span><span data-i18n="chest_size">Размер</span>: <strong id="chest-size-val">5×8</strong></span>
+            </div>
+
+            <div id="chest-grid-wrapper" class="chest-grid-wrapper">
+                <div id="chest-grid" class="chest-grid"></div>
+            </div>
+
+            <!-- Всплывающий тултип предмета -->
+            <div id="chest-tooltip" class="chest-tooltip hidden"></div>
+        </section>
+
+            <!-- Попап повышения уровня торговца -->
+            <div id="rank-upgrade-modal" class="modal-overlay hidden">
+                <div class="modal-box">
+                    <p id="rank-modal-text"></p>
+                    <div class="modal-actions">
+                        <button id="btn-confirm-rank" class="menu-btn primary" data-i18n="btn_yes"></button>
+                        <button id="btn-cancel-rank" class="menu-btn" data-i18n="btn_later"></button>
+                    </div>
+                </div>
+            </div>
+                    
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
