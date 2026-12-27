@@ -1,0 +1,321 @@
+#screen-menu {
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(255, 190, 75, 0.16) 0%, rgba(16, 13, 10, 0.92) 75%),
+        linear-gradient(180deg, #241c16 0%, #120f0c 100%);
+}
+
+.menu-box {
+    width: 100%;
+    max-width: 330px;
+    padding: 26px 22px 22px;
+    background: linear-gradient(180deg, rgba(38, 31, 25, 0.95) 0%, rgba(22, 18, 15, 0.98) 100%);
+    border: 2px solid #6b533b;
+    border-radius: 16px;
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 220, 170, 0.15),
+        inset 0 0 24px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.menu-crest {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #4d3b29 0%, #241b13 100%);
+    border: 2px solid #8c6b48;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), inset 0 0 10px rgba(255, 204, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffcc00;
+    margin-bottom: 2px;
+}
+
+.menu-crest svg {
+    width: 30px;
+    height: 30px;
+}
+
+.menu-title {
+    font-family: 'GuildTitle', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.8px;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    color: #ffcc00;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 180, 0, 0.25);
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid #4a3d31;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #332a22 0%, #241d17 100%);
+    color: #f3ede6;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    transition: transform 0.1s, background-color 0.2s, border-color 0.2s;
+}
+
+.menu-btn:active {
+    transform: scale(0.97);
+}
+
+.menu-btn.primary {
+    background: linear-gradient(180deg, #ffd633 0%, #e6b200 100%);
+    color: #16120e;
+    border-color: #ffe066;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(255, 204, 0, 0.35);
+}
+
+.menu-btn.auth {
+    background: linear-gradient(180deg, #1a85ff 0%, #0066db 100%);
+    border-color: #4da3ff;
+    color: #ffffff;
+}
+
+.lang-switcher {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.lang-btn {
+    flex: 1;
+    padding: 9px 0;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid #44382c;
+    border-radius: 9px;
+    background: #221c17;
+    color: #9e9489;
+    cursor: pointer;
+}
+
+.lang-btn.active {
+    border-color: #ffcc00;
+    color: #ffcc00;
+    background: rgba(255, 204, 0, 0.12);
+}
+
+/* Окно правил «Как играть» */
+.howto-modal-box {
+    max-width: 360px;
+    max-height: 82dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.howto-list {
+    text-align: left;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 4px 0 18px;
+    padding-right: 4px;
+}
+
+.howto-list p {
+    margin-bottom: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #e6dfd5;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+
+
+/* Список лидеров в модальном окне */
+.lb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 280px;
+    overflow-y: auto;
+    margin: 12px 0;
+    padding-right: 4px;
+    text-align: left;
+}
+
+.lb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background: rgba(20, 14, 9, 0.75);
+    border: 1px solid #4a3520;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #e6d8c3;
+}
+
+.lb-row.is-user {
+    background: rgba(255, 204, 0, 0.16);
+    border-color: #ffcc00;
+    box-shadow: 0 0 8px rgba(255, 204, 0, 0.25);
+}
+
+.lb-rank {
+    min-width: 26px;
+    font-weight: 700;
+    color: #d4af37;
+}
+
+.lb-row.top-1 .lb-rank { color: #ffd700; }
+.lb-row.top-2 .lb-rank { color: #e0e0e0; }
+.lb-row.top-3 .lb-rank { color: #cd7f32; }
+
+.lb-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lb-score {
+    font-weight: 700;
+    color: #ffcc00;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.lb-empty,
+.lb-auth-hint {
+    text-align: center;
+    font-size: 13px;
+    color: #b8a389;
+    margin: 10px 0;
+}
+
+/* Ряд кнопок раздельного управления музыкой и звуками */
+.audio-buttons-row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.audio-buttons-row .menu-btn {
+    flex: 1;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 14px;
+}
+
+
+
+
+/* Фирменная светлая кнопка Яндекс ID */
+.menu-btn.yandex-id-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: normal;
+    text-shadow: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    padding: 10px 16px;
+}
+
+.menu-btn.yandex-id-btn:hover {
+    background: #f5f5f7;
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+.menu-btn.yandex-id-btn:active {
+    background: #ebebef;
+    transform: translateY(1px);
+}
+
+.yandex-id-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+
+
+
+
+
+
+
+
+
+/* Мягкая адаптация только для очень низких мобильных экранов с баннерами */
+@media (max-height: 580px) {
+    #screen-menu {
+        padding: 10px 16px;
+    }
+
+    .menu-box {
+        padding: 16px 18px 14px;
+        gap: 9px;
+    }
+
+    .menu-crest {
+        width: 46px;
+        height: 46px;
+        margin-bottom: 0;
+    }
+
+    .menu-crest svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .menu-title {
+        font-size: 25px;
+        margin-bottom: 4px;
+    }
+
+    .menu-btn,
+    .menu-btn.yandex-id-btn {
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+
+    .lang-switcher {
+        margin-top: 3px;
+    }
+
+    .lang-btn {
+        padding: 7px 0;
+    }
+}
+
+
+
+
+
+
+
+

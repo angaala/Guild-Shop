@@ -1,0 +1,527 @@
+#screen-shop {
+    padding: 10px 14px 0;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(255, 190, 80, 0.16) 0%, rgba(18, 14, 11, 0.88) 72%),
+        repeating-linear-gradient(
+            180deg,
+            transparent 0px,
+            transparent 118px,
+            rgba(62, 42, 26, 0.35) 118px,
+            rgba(38, 25, 15, 0.5) 124px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.15) 0px,
+            rgba(0, 0, 0, 0.15) 2px,
+            transparent 2px,
+            transparent 72px
+        ),
+        linear-gradient(180deg, #281f18 0%, #15110e 100%);
+}
+
+/* Верхняя зона: кнопка ранга слева и плашка активных баффов по центру */
+.shop-top-area {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    z-index: 15;
+}
+
+.shop-rank-row {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.rank-btn {
+    font-family: 'GuildTitle', Georgia, serif;
+    padding: 7px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    border-radius: 9px;
+    border: 1px solid #4a3d31;
+    background: linear-gradient(180deg, #2b221b 0%, #1e1813 100%);
+    color: #9e9489;
+    /*cursor: not-allowed;*/
+    cursor: default;
+    transition: transform 0.1s, background-color 0.2s, color 0.2s;
+}
+
+.rank-btn.ready {
+    cursor: pointer;
+    border-color: #ffcc00;
+    color: #ffcc00;
+    background: #332a16;
+    animation: rankBlink 1.2s infinite ease-in-out;
+}
+
+.rank-btn.ready:active {
+    transform: scale(0.96);
+}
+
+.rank-btn.maxed {
+    cursor: default;
+    border-color: #ff8000;
+    background: rgba(255, 128, 0, 0.2);
+    color: #ff9933;
+}
+
+@keyframes rankBlink {
+    0%, 100% {
+        box-shadow: 0 0 4px rgba(255, 204, 0, 0.2);
+        background-color: #332a16;
+    }
+    50% {
+        box-shadow: 0 0 14px rgba(255, 204, 0, 0.85);
+        background-color: #524218;
+    }
+}
+
+/* Полупрозрачная темная плашка под статы / баффы */
+.shop-buffs-list {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+    font-size: 12px;
+    line-height: 1.35;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 12px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.shop-buffs-list:empty {
+    display: none;
+}
+
+.shop-buff-passive {
+    color: #a3e635;
+}
+
+.shop-buff-consumable {
+    color: #38bdf8;
+}
+
+/* Лента с карточкой и стрелками */
+.shop-carousel {
+    width: 100%;
+    max-width: 520px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    position: relative;
+    z-index: 5;
+}
+
+.shop-arrow-btn {
+    width: 42px;
+    height: 58px;
+    border-radius: 10px;
+    border: 1px solid #594736;
+    background: linear-gradient(180deg, #33281f 0%, #211a14 100%);
+    color: #e6d8c5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.1s, opacity 0.2s, background-color 0.15s;
+}
+
+.shop-arrow-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.shop-arrow-btn:active {
+    transform: scale(0.92);
+    background: #4a3b2e;
+}
+
+.shop-arrow-btn.disabled {
+    opacity: 0.28;
+}
+
+.shop-arrow-btn.hint-pulse {
+    animation: arrowHintPulse 0.65s ease-in-out 2;
+}
+
+@keyframes arrowHintPulse {
+    0%, 100% {
+        border-color: #594736;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        color: #e6d8c5;
+    }
+    50% {
+        border-color: #ffcc00;
+        box-shadow: 0 0 18px rgba(255, 204, 0, 0.85);
+        color: #ffcc00;
+    }
+}
+
+.shop-card-stage {
+    flex: 1;
+    /*height: 100%;*/
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    position: relative;
+}
+
+.shop-card {
+    width: 100%;
+    max-width: 248px;
+    /*max-height: 100%;*/
+    background:
+        radial-gradient(circle at 50% 18%, var(--rarity-glow, rgba(255, 255, 255, 0.1)) 0%, transparent 65%),
+        linear-gradient(180deg, #241e19 0%, #16120f 100%);
+    border: 2px solid #ffffff;
+    border-radius: 14px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.8),
+        0 0 18px var(--rarity-glow, rgba(255, 255, 255, 0.12)),
+        inset 0 0 0 1px rgba(255, 225, 180, 0.08);
+    touch-action: none;
+    cursor: grab;
+    /*overflow-y: auto;*/
+    position: relative;
+    will-change: transform, opacity;
+}
+
+/* Штамп при свайпе (КУПИТЬ / ДАЛЬШЕ / НАЗАД) */
+.shop-swipe-badge {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-6deg);
+    padding: 4px 12px;
+    border-radius: 7px;
+    font-family: 'GuildTitle', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 2px solid currentColor;
+    background: rgba(16, 13, 10, 0.9);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 20;
+    transition: opacity 0.1s;
+    white-space: nowrap;
+}
+
+.shop-swipe-badge.buy {
+    color: #4ade80;
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.4);
+}
+
+.shop-swipe-badge.skip {
+    color: #e6d8c5;
+}
+
+.shop-card-img-box {
+    width: 76px;
+    height: 76px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: radial-gradient(circle, var(--rarity-glow, rgba(255, 255, 255, 0.12)) 0%, #1c1814 78%);
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 9px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.shop-card-img-box img {
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
+}
+
+.shop-card-img-box.no-image img {
+    display: none;
+}
+
+.shop-card-title {
+    font-family: 'GuildTitle', Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.shop-card-meta {
+    font-size: 13px;
+    color: #38bdf8;
+    margin-bottom: 6px;
+}
+
+.shop-card-history {
+    font-size: 13px;
+    color: #e2dcd5;
+    font-style: italic;
+    line-height: 1.3;
+    margin-bottom: 6px;
+}
+
+.shop-card-buffs {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    color: #ffffff;
+    line-height: 1.3;
+}
+
+.shop-card-spacer {
+    height: 10px;
+    flex-shrink: 0;
+}
+
+.shop-card-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: #facc15;
+}
+
+.shop-card-discount {
+    font-size: 12px;
+    color: #4ade80;
+    margin-top: 3px;
+}
+
+.shop-ad-btn {
+    margin-top: 16px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid #4ade80;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.45);
+    flex-shrink: 0;
+    z-index: 6;
+    transition: transform 0.1s;
+}
+
+.shop-ad-btn:active {
+    transform: scale(0.95);
+}
+
+.shop-counter-stand {
+    width: calc(100% + 28px);
+    height: 52px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(180deg, #5c3a21 0%, #3d2412 100%);
+    border-top: 8px solid #8c5832;
+    box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.8), inset 0 2px 4px rgba(255, 255, 255, 0.18);
+}
+
+.shop-counter-stand::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 14px;
+    right: 14px;
+    bottom: 8px;
+    border: 2px solid #2b180b;
+    border-radius: 5px;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(0, 0, 0, 0.14) 2px,
+        transparent 2px,
+        transparent 44px
+    );
+}
+
+@media (min-height: 700px) {
+    .shop-card-stage {
+        justify-content: flex-start;
+        padding-top: 18px;
+    }
+
+    .shop-counter-stand {
+        height: 96px;
+        border-top-width: 10px;
+    }
+}
+
+/* Декоративная свеча на левом краю прилавка */
+.counter-candle {
+    position: absolute;
+    left: 26px;
+    top: -22px;
+    width: 12px;
+    height: 16px;
+    background: linear-gradient(90deg, #e8dcc8 0%, #c7b69b 100%);
+    border-radius: 2px 2px 1px 1px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Бронзовый подсвечник */
+.counter-candle::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: -4px;
+    width: 20px;
+    height: 4px;
+    background: #8c6239;
+    border-radius: 2px;
+    border-top: 1px solid #b88652;
+}
+
+/* Мерцающий огонёк свечи */
+.counter-candle::before {
+    content: '';
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 10px;
+    background: radial-gradient(ellipse at bottom, #ffffff 15%, #ffcc00 55%, #ff6600 95%);
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 0 0 12px 4px rgba(255, 185, 50, 0.55);
+    animation: candleFlicker 1.8s infinite ease-in-out alternate;
+}
+
+@keyframes candleFlicker {
+    0% {
+        transform: translateX(-50%) scale(0.95) rotate(-2deg);
+        box-shadow: 0 0 10px 3px rgba(255, 180, 40, 0.45);
+    }
+    50% {
+        transform: translateX(-50%) scale(1.06) rotate(2deg);
+        box-shadow: 0 0 16px 5px rgba(255, 200, 70, 0.7);
+    }
+    100% {
+        transform: translateX(-50%) scale(0.98) rotate(-1deg);
+        box-shadow: 0 0 12px 4px rgba(255, 185, 50, 0.55);
+    }
+}
+
+/* Стопка золотых монет на правом краю прилавка */
+.counter-coins {
+    position: absolute;
+    right: 28px;
+    top: -15px;
+    width: 18px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffd633;
+    border: 1px solid #997300;
+    box-shadow:
+        0 3px 0 #cca300,
+        0 4px 0 #806000,
+        0 6px 0 #e6b800,
+        0 7px 2px rgba(0, 0, 0, 0.8),
+        -12px 4px 0 -1px #ffd633,
+        -12px 6px 0 -1px #997300;
+}
+
+/* Шеврон вниз по центру прилавка (подсказка свайпа покупки) */
+.counter-drop-hint {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -56%);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(255, 215, 140, 0.22);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+    transition: color 0.25s, text-shadow 0.25s, transform 0.25s;
+}
+
+.counter-drop-hint.active {
+    color: #ffcc00;
+    text-shadow: 0 0 14px rgba(255, 204, 0, 0.95);
+    transform: translate(-50%, -42%) scale(1.15);
+}
+
+
+
+
+
+
+@media (max-height: 767px) {
+.shop-buffs-list {
+    gap: 2px;
+    font-size: 11px;
+    line-height: 1.2;
+    background: rgba(0, 0, 0, 0.35);
+}
+}
+
+
+/* Уменьшаем только отступы и высоту декоративного прилавка на низких экранах */
+@media (max-height: 600px) {
+    #screen-shop {
+        padding-top: 4px;
+    }
+
+    .shop-top-area {
+        gap: 4px;
+    }
+
+    .shop-buffs-list {
+        padding: 5px 10px;
+    }
+
+    .shop-carousel {
+        padding: 2px 0;
+    }
+
+    .shop-ad-btn {
+        margin-top: 8px;
+        padding: 7px 14px;
+    }
+
+    .shop-counter-stand {
+        height: 24px;
+        border-top-width: 4px;
+    }
+}
+
+
+
+
+
+

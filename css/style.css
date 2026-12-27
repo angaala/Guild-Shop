@@ -1,0 +1,130 @@
+@font-face {
+    font-family: 'GuildTitle';
+    src: url('../assets/CormorantUnicase-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: none;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 50% 30%, rgba(255, 170, 50, 0.08) 0%, rgba(10, 8, 7, 0.96) 75%),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.28) 0px,
+            rgba(0, 0, 0, 0.28) 2px,
+            transparent 2px,
+            transparent 72px
+        ),
+        linear-gradient(180deg, #18130f 0%, #0b0908 100%);
+}
+
+#app {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-left: 2px solid #4a3a28;
+    border-right: 2px solid #4a3a28;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+    background:
+        radial-gradient(circle at 50% 25%, rgba(255, 185, 70, 0.14) 0%, rgba(20, 16, 13, 0.92) 70%),
+        linear-gradient(180deg, #261e18 0%, #14110e 100%);
+}
+
+@media (max-width: 480px) {
+    #app {
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+    }
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Общие стили для всплывающих окон (попапов) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    z-index: 100;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 320px;
+    background: linear-gradient(180deg, #28221d 0%, #1a1613 100%);
+    border: 2px solid #6b533b;
+    border-radius: 14px;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 220, 170, 0.12);
+}
+
+.modal-box h3 {
+    font-family: 'GuildTitle', Georgia, serif;
+    font-size: 22px;
+    color: #ffcc00;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    font-size: 14px;
+    color: #d6cfc7;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Убираем системную рамку фокуса при нажатии Tab и кликах */
+button:focus,
+button:focus-visible,
+[tabindex]:focus,
+[tabindex]:focus-visible {
+    outline: none;
+}

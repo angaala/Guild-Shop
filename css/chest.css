@@ -1,0 +1,204 @@
+#screen-chest {
+    padding: 12px 14px;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    /* Тематический интерьер кладовой / сокровищницы во всю ширину экрана */
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 175, 65, 0.13) 0%, rgba(16, 15, 14, 0.9) 75%),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 58px,
+            rgba(0, 0, 0, 0.25) 58px,
+            rgba(0, 0, 0, 0.25) 60px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.02) 0px,
+            rgba(255, 255, 255, 0.02) 2px,
+            transparent 2px,
+            transparent 90px
+        ),
+        linear-gradient(180deg, #23201d 0%, #131110 100%);
+}
+
+.chest-header {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #c9c1b8;
+    flex-shrink: 0;
+}
+
+.chest-header strong {
+    color: #ffffff;
+}
+
+.chest-sort-btn {
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #4a3d31;
+    border-radius: 8px;
+    background: #2b231c;
+    color: #ffcc00;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.15s;
+}
+
+.chest-sort-btn:active {
+    transform: scale(0.95);
+    background: #3d3126;
+}
+
+/* Область центрирования сетки */
+.chest-grid-wrapper {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Сама сетка сундука */
+.chest-grid {
+    position: relative;
+    display: grid;
+    gap: 3px;
+    background: #141210;
+    padding: 6px;
+    border-radius: 12px;
+    border: 2px solid #4a3a28;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), inset 0 0 15px rgba(0, 0, 0, 0.85);
+}
+
+.chest-cell {
+    background: #211e1b;
+    border-radius: 5px;
+    border: 1px solid #302b26;
+    transition: background-color 0.1s, border-color 0.1s;
+}
+
+.chest-cell.highlight-ok {
+    background: rgba(51, 204, 51, 0.28);
+    border-color: #33cc33;
+}
+
+.chest-cell.highlight-fail {
+    background: rgba(255, 68, 68, 0.28);
+    border-color: #ff4444;
+}
+
+/* Предмет, лежащий в сетке */
+.chest-item {
+    position: absolute;
+    border-radius: 7px;
+    background: rgba(36, 33, 30, 0.94);
+    border: 2px solid #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+    cursor: grab;
+    z-index: 5;
+    touch-action: none;
+    transition: transform 0.1s, box-shadow 0.15s;
+}
+
+.chest-item.selected {
+    box-shadow: 0 0 12px rgba(255, 204, 0, 0.8);
+    z-index: 6;
+}
+
+.chest-item.dragging-source {
+    opacity: 0.35;
+}
+
+.chest-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.chest-item.no-image img,
+.chest-drag-ghost.no-image img {
+    display: none;
+}
+
+/* Плавающий предмет при перетаскивании */
+.chest-drag-ghost {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    border-radius: 8px;
+    background: rgba(36, 33, 30, 0.9);
+    border: 2px solid #ffcc00;
+    padding: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+    transform: scale(1.06);
+}
+
+.chest-drag-ghost img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Всплывающий тултип предмета */
+.chest-tooltip {
+    position: fixed;
+    z-index: 500;
+    max-width: 260px;
+    min-width: 190px;
+    background: rgba(14, 13, 12, 0.94);
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+}
+
+.tooltip-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.tooltip-buffs {
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.tooltip-history {
+    color: #cccccc;
+    font-style: italic;
+    margin-bottom: 4px;
+}
+
+.tooltip-spacer {
+    height: 8px;
+}
+
+.tooltip-sell-hint {
+    color: #4ade80;
+}
+
+.tooltip-bonus-note {
+    color: #facc15;
+    font-size: 12px;
+    margin-top: 3px;
+}
